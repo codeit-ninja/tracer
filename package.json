@@ -1,0 +1,48 @@
+{
+	"name": "tracer",
+	"private": true,
+	"version": "0.0.1",
+	"type": "module",
+	"scripts": {
+		"dev": "pnpm run db:start & vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"format": "prettier --write .",
+		"lint": "prettier --check .",
+		"db:start": "docker compose -f docker-compose.dev.yml up",
+		"db:stop": "docker compose -f docker-compose.dev.yml down",
+		"db:reset": "docker compose -f docker-compose.dev.yml down -v && docker compose -f docker-compose.dev.yml up -d"
+	},
+	"devDependencies": {
+		"@prisma/client": "^6.17.1",
+		"@sveltejs/adapter-node": "^5.3.2",
+		"@sveltejs/kit": "^2.43.2",
+		"@sveltejs/vite-plugin-svelte": "^6.2.0",
+		"@tailwindcss/vite": "^4.1.13",
+		"prettier": "^3.6.2",
+		"prettier-plugin-prisma": "^5.0.0",
+		"prettier-plugin-svelte": "^3.4.0",
+		"prettier-plugin-tailwindcss": "^0.6.14",
+		"prisma": "^6.17.1",
+		"svelte": "^5.39.5",
+		"svelte-check": "^4.3.2",
+		"tailwindcss": "^4.1.13",
+		"typescript": "^5.9.2",
+		"vite": "^7.1.7",
+		"vite-plugin-devtools-json": "^1.0.0"
+	},
+	"dependencies": {
+		"@node-rs/argon2": "^2.0.2",
+		"@types/node": "^24.9.1",
+		"bits-ui": "^2.14.0",
+		"clsx": "^2.1.1",
+		"neverthrow": "^8.2.0",
+		"phosphor-svelte": "^3.0.1",
+		"runed": "^0.35.1",
+		"tailwind-merge": "^3.3.1",
+		"zod": "^4.0.0"
+	}
+}

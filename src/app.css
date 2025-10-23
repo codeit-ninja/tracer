@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+@theme {
+	/* Primary - Terminal Blue for professional monitoring feel */
+	--color-primary: #3b82f6;
+	--color-primary-50: #eff6ff;
+	--color-primary-100: #dbeafe;
+	--color-primary-200: #bfdbfe;
+	--color-primary-300: #93c5fd;
+	--color-primary-400: #60a5fa;
+	--color-primary-500: #3b82f6;
+	--color-primary-600: #2563eb;
+	--color-primary-700: #1d4ed8;
+	--color-primary-800: #1e40af;
+	--color-primary-900: #1e3a8a;
+	--color-primary-950: #172554;
+
+	/* Secondary - Subtle Cyan for data highlights */
+	--color-secondary: #06b6d4;
+	--color-secondary-50: #ecfeff;
+	--color-secondary-100: #cffafe;
+	--color-secondary-200: #a5f3fc;
+	--color-secondary-300: #67e8f9;
+	--color-secondary-400: #22d3ee;
+	--color-secondary-500: #06b6d4;
+	--color-secondary-600: #0891b2;
+	--color-secondary-700: #0e7490;
+	--color-secondary-800: #155e75;
+	--color-secondary-900: #164e63;
+	--color-secondary-950: #083344;
+
+	/* Accent - Amber for important markers */
+	--color-accent: #f59e0b;
+	--color-accent-50: #fffbeb;
+	--color-accent-100: #fef3c7;
+	--color-accent-200: #fde68a;
+	--color-accent-300: #fcd34d;
+	--color-accent-400: #fbbf24;
+	--color-accent-500: #f59e0b;
+	--color-accent-600: #d97706;
+	--color-accent-700: #b45309;
+	--color-accent-800: #92400e;
+	--color-accent-900: #78350f;
+	--color-accent-950: #451a03;
+
+	/* Success - Terminal Green for successful operations */
+	--color-success: #10b981;
+	--color-success-50: #ecfdf5;
+	--color-success-100: #d1fae5;
+	--color-success-200: #a7f3d0;
+	--color-success-300: #6ee7b7;
+	--color-success-400: #34d399;
+	--color-success-500: #10b981;
+	--color-success-600: #059669;
+	--color-success-700: #047857;
+	--color-success-800: #065f46;
+	--color-success-900: #064e3b;
+	--color-success-950: #022c22;
+
+	/* Warning - Amber Orange for warnings */
+	--color-warning: #f59e0b;
+	--color-warning-50: #fffbeb;
+	--color-warning-100: #fef3c7;
+	--color-warning-200: #fde68a;
+	--color-warning-300: #fcd34d;
+	--color-warning-400: #fbbf24;
+	--color-warning-500: #f59e0b;
+	--color-warning-600: #d97706;
+	--color-warning-700: #b45309;
+	--color-warning-800: #92400e;
+	--color-warning-900: #78350f;
+	--color-warning-950: #451a03;
+
+	/* Error - Bright Red for errors */
+	--color-error: #ef4444;
+	--color-error-50: #fef2f2;
+	--color-error-100: #fee2e2;
+	--color-error-200: #fecaca;
+	--color-error-300: #fca5a5;
+	--color-error-400: #f87171;
+	--color-error-500: #ef4444;
+	--color-error-600: #dc2626;
+	--color-error-700: #b91c1c;
+	--color-error-800: #991b1b;
+	--color-error-900: #7f1d1d;
+	--color-error-950: #450a0a;
+
+	/* Neutral - Cool slate gray for terminal aesthetics */
+	--color-gray: #94a3b8;
+	--color-gray-50: #f8fafc;
+	--color-gray-100: #f1f5f9;
+	--color-gray-200: #e2e8f0;
+	--color-gray-300: #cbd5e1;
+	--color-gray-400: #94a3b8;
+	--color-gray-500: #64748b;
+	--color-gray-600: #475569;
+	--color-gray-700: #334155;
+	--color-gray-800: #1e293b;
+	--color-gray-900: #0f172a;
+	--color-gray-950: #020617;
+
+	/* Trace status colors - Clear terminal-inspired colors */
+	--color-trace-active: #10b981;
+	--color-trace-pending: #f59e0b;
+	--color-trace-error: #ef4444;
+	--color-trace-info: #06b6d4;
+
+	/* Dark backgrounds - Deep slate for reduced eye strain */
+	--color-background: #0f172a;
+	--color-surface: #1e293b;
+}
