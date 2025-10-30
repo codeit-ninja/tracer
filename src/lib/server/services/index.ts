@@ -1,4 +1,5 @@
 import { AuthService } from './auth.service';
+import { ProjectService } from './project.service';
 import { SessionService } from './session.service';
 
 export class Services {
@@ -8,5 +9,9 @@ export class Services {
 
 	public session() {
 		return new SessionService();
+	}
+
+	public projects() {
+		return new ProjectService();
 	}
 }

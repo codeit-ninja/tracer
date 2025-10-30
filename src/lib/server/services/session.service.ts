@@ -5,7 +5,7 @@ import { randomBytes } from 'node:crypto';
 export class SessionService extends BaseService {
 	create(userId: string) {
 		return fromPromise(
-			this.prisma.session.create({
+			this.db.session.create({
 				data: {
 					userId,
 					token: randomBytes(32).toString('hex'),
@@ -18,7 +18,7 @@ export class SessionService extends BaseService {
 
 	findByToken(token: string) {
 		return fromPromise(
-			this.prisma.session.findUnique({
+			this.db.session.findUnique({
 				where: { token },
 				include: { user: true }
 			}),
@@ -28,7 +28,7 @@ export class SessionService extends BaseService {
 
 	delete(token: string) {
 		return fromPromise(
-			this.prisma.session.delete({
+			this.db.session.delete({
 				where: { token }
 			}),
 			(error) => this.error('SESSION_DELETION_FAILED', 'Failed to delete session', { detail: error })
@@ -37,7 +37,7 @@ export class SessionService extends BaseService {
 
 	deleteAllForUser(userId: string) {
 		return fromPromise(
-			this.prisma.session.deleteMany({
+			this.db.session.deleteMany({
 				where: { userId }
 			}),
 			(error) => this.error('USER_SESSIONS_DELETION_FAILED', 'Failed to delete user sessions', { detail: error })
@@ -46,7 +46,7 @@ export class SessionService extends BaseService {
 
 	deleteExpired() {
 		return fromPromise(
-			this.prisma.session.deleteMany({
+			this.db.session.deleteMany({
 				where: { expiresAt: { lt: new Date() } }
 			}),
 			(error) =>

@@ -2,7 +2,11 @@
 // for information about these interfaces
 declare global {
 	namespace App {
-		// interface Error {}
+		interface Error {
+			type: string;
+			message: string;
+			meta: Record<string, any> | undefined;
+		}
 		interface Locals {
 			services: import('./lib/server/services').Services;
 		}
@@ -10,6 +14,11 @@ declare global {
 		// interface PageState {}
 		// interface Platform {}
 	}
+}
+
+declare module '*.zmodel' {
+	const content: string;
+	export default content;
 }
 
 export {};

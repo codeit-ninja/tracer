@@ -1,63 +1,64 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
 
 @theme {
-	/* Primary - Terminal Blue for professional monitoring feel */
-	--color-primary: #3b82f6;
-	--color-primary-50: #eff6ff;
-	--color-primary-100: #dbeafe;
-	--color-primary-200: #bfdbfe;
-	--color-primary-300: #93c5fd;
-	--color-primary-400: #60a5fa;
-	--color-primary-500: #3b82f6;
-	--color-primary-600: #2563eb;
-	--color-primary-700: #1d4ed8;
-	--color-primary-800: #1e40af;
-	--color-primary-900: #1e3a8a;
-	--color-primary-950: #172554;
+	/* Primary - Emerald Green for a fresh, tech-forward feel */
+	--color-primary: #10b981;
+	--color-primary-50: #ecfdf5;
+	--color-primary-100: #d1fae5;
+	--color-primary-200: #a7f3d0;
+	--color-primary-300: #6ee7b7;
+	--color-primary-400: #34d399;
+	--color-primary-500: #10b981;
+	--color-primary-600: #059669;
+	--color-primary-700: #047857;
+	--color-primary-800: #065f46;
+	--color-primary-900: #064e3b;
+	--color-primary-950: #022c22;
 
-	/* Secondary - Subtle Cyan for data highlights */
-	--color-secondary: #06b6d4;
-	--color-secondary-50: #ecfeff;
-	--color-secondary-100: #cffafe;
-	--color-secondary-200: #a5f3fc;
-	--color-secondary-300: #67e8f9;
-	--color-secondary-400: #22d3ee;
-	--color-secondary-500: #06b6d4;
-	--color-secondary-600: #0891b2;
-	--color-secondary-700: #0e7490;
-	--color-secondary-800: #155e75;
-	--color-secondary-900: #164e63;
-	--color-secondary-950: #083344;
+	/* Secondary - Indigo for elegant contrast */
+	--color-secondary: #6366f1;
+	--color-secondary-50: #eef2ff;
+	--color-secondary-100: #e0e7ff;
+	--color-secondary-200: #c7d2fe;
+	--color-secondary-300: #a5b4fc;
+	--color-secondary-400: #818cf8;
+	--color-secondary-500: #6366f1;
+	--color-secondary-600: #4f46e5;
+	--color-secondary-700: #4338ca;
+	--color-secondary-800: #3730a3;
+	--color-secondary-900: #312e81;
+	--color-secondary-950: #1e1b4b;
 
-	/* Accent - Amber for important markers */
-	--color-accent: #f59e0b;
-	--color-accent-50: #fffbeb;
-	--color-accent-100: #fef3c7;
-	--color-accent-200: #fde68a;
-	--color-accent-300: #fcd34d;
-	--color-accent-400: #fbbf24;
-	--color-accent-500: #f59e0b;
-	--color-accent-600: #d97706;
-	--color-accent-700: #b45309;
-	--color-accent-800: #92400e;
-	--color-accent-900: #78350f;
-	--color-accent-950: #451a03;
+	/* Accent - Hot Pink for attention-grabbing elements */
+	--color-accent: #ec4899;
+	--color-accent-50: #fdf2f8;
+	--color-accent-100: #fce7f3;
+	--color-accent-200: #fbcfe8;
+	--color-accent-300: #f9a8d4;
+	--color-accent-400: #f472b6;
+	--color-accent-500: #ec4899;
+	--color-accent-600: #db2777;
+	--color-accent-700: #be185d;
+	--color-accent-800: #9f1239;
+	--color-accent-900: #831843;
+	--color-accent-950: #500724;
 
-	/* Success - Terminal Green for successful operations */
-	--color-success: #10b981;
-	--color-success-50: #ecfdf5;
-	--color-success-100: #d1fae5;
-	--color-success-200: #a7f3d0;
-	--color-success-300: #6ee7b7;
-	--color-success-400: #34d399;
-	--color-success-500: #10b981;
-	--color-success-600: #059669;
-	--color-success-700: #047857;
-	--color-success-800: #065f46;
-	--color-success-900: #064e3b;
-	--color-success-950: #022c22;
+	/* Success - Rich Emerald Green for positive feedback */
+	--color-success: #059669; /* base */
+	--color-success-50: #f0fdf4;
+	--color-success-100: #dcfce7;
+	--color-success-200: #bbf7d0;
+	--color-success-300: #86efac;
+	--color-success-400: #4ade80;
+	--color-success-500: #22c55e;
+	--color-success-600: #16a34a;
+	--color-success-700: #15803d;
+	--color-success-800: #166534;
+	--color-success-900: #14532d;
+	--color-success-950: #052e16;
 
-	/* Warning - Amber Orange for warnings */
+	/* Warning - Vibrant Yellow for warnings */
 	--color-warning: #f59e0b;
 	--color-warning-50: #fffbeb;
 	--color-warning-100: #fef3c7;
@@ -71,41 +72,52 @@
 	--color-warning-900: #78350f;
 	--color-warning-950: #451a03;
 
-	/* Error - Bright Red for errors */
-	--color-error: #ef4444;
-	--color-error-50: #fef2f2;
-	--color-error-100: #fee2e2;
-	--color-error-200: #fecaca;
-	--color-error-300: #fca5a5;
-	--color-error-400: #f87171;
-	--color-error-500: #ef4444;
-	--color-error-600: #dc2626;
-	--color-error-700: #b91c1c;
-	--color-error-800: #991b1b;
-	--color-error-900: #7f1d1d;
-	--color-error-950: #450a0a;
+	/* Error - Coral Red for errors */
+	--color-error: #f43f5e;
+	--color-error-50: #fff1f2;
+	--color-error-100: #ffe4e6;
+	--color-error-200: #fecdd3;
+	--color-error-300: #fda4af;
+	--color-error-400: #fb7185;
+	--color-error-500: #f43f5e;
+	--color-error-600: #e11d48;
+	--color-error-700: #be123c;
+	--color-error-800: #9f1239;
+	--color-error-900: #881337;
+	--color-error-950: #4c0519;
 
-	/* Neutral - Cool slate gray for terminal aesthetics */
-	--color-gray: #94a3b8;
-	--color-gray-50: #f8fafc;
-	--color-gray-100: #f1f5f9;
-	--color-gray-200: #e2e8f0;
-	--color-gray-300: #cbd5e1;
-	--color-gray-400: #94a3b8;
-	--color-gray-500: #64748b;
-	--color-gray-600: #475569;
-	--color-gray-700: #334155;
-	--color-gray-800: #1e293b;
-	--color-gray-900: #0f172a;
-	--color-gray-950: #020617;
+	/* Neutral - Warm gray for softer aesthetics */
+	--color-gray: #78716c;
+	--color-gray-50: #fafaf9;
+	--color-gray-100: #f5f5f4;
+	--color-gray-200: #e7e5e4;
+	--color-gray-300: #d6d3d1;
+	--color-gray-400: #a8a29e;
+	--color-gray-500: #78716c;
+	--color-gray-600: #57534e;
+	--color-gray-700: #44403c;
+	--color-gray-800: #292524;
+	--color-gray-900: #1c1917;
+	--color-gray-950: #0c0a09;
 
-	/* Trace status colors - Clear terminal-inspired colors */
-	--color-trace-active: #10b981;
+	/* Trace status colors - Vibrant and distinct */
+	--color-trace-active: #84cc16;
 	--color-trace-pending: #f59e0b;
-	--color-trace-error: #ef4444;
-	--color-trace-info: #06b6d4;
+	--color-trace-error: #f43f5e;
+	--color-trace-info: #6366f1;
 
-	/* Dark backgrounds - Deep slate for reduced eye strain */
-	--color-background: #0f172a;
-	--color-surface: #1e293b;
+	/* Dark backgrounds - Warm charcoal for comfortable viewing */
+	--color-background: #1c1917;
+	--color-surface: #292524;
+
+	--font-bitcount: 'Bitcount Grid Single Variable', system-ui;
+
+	--color-muted: #64748b;
+}
+
+@layer base {
+	.fix-font {
+		text-transform: lowercase;
+		font-variant: small-caps;
+	}
 }

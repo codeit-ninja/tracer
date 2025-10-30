@@ -1,5 +1,5 @@
 import { getRequestEvent } from '$app/server';
-import { prisma } from '../core';
+import { db } from '../core';
 
 export class BaseService {
 	constructor(readonly ctx = getRequestEvent()) {}
@@ -25,7 +25,7 @@ export class BaseService {
 	 *
 	 * @returns Prisma client instance
 	 */
-	public get prisma() {
-		return prisma;
+	public get db() {
+		return db;
 	}
 }

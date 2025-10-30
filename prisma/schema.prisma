@@ -1,9 +1,6 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
     provider = "prisma-client-js"
 }
@@ -11,6 +8,14 @@ generator client {
 datasource db {
     provider = "postgresql"
     url      = env("DATABASE_URL")
+}
+
+enum TraceLevel {
+    DEBUG
+    INFO
+    WARN
+    ERROR
+    FATAL
 }
 
 model User {
@@ -36,4 +41,31 @@ model Session {
 
     @@index([userId])
     @@index([token])
+}
+
+model Project {
+    id          String   @id @default(uuid())
+    name        String   @unique @db.VarChar(100)
+    description String?
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+    traces      Trace[]
+
+    @@index([name])
+}
+
+model Trace {
+    id        String     @id @default(uuid())
+    traceId   String     @db.VarChar(100)
+    projectId String
+    project   Project    @relation(fields: [projectId], references: [id])
+    startTime DateTime
+    endTime   DateTime
+    level     TraceLevel
+    message   String     @db.Text
+    meta      Json       @db.Json
+    createdAt DateTime   @default(now())
+    updatedAt DateTime   @updatedAt
+
+    @@index([projectId])
 }

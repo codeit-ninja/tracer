@@ -1,6 +1,6 @@
 import { err, fromPromise, ok, okAsync } from 'neverthrow';
 import { BaseService } from './base.service';
-import { prisma } from '$lib/server/core';
+import { db } from '$lib/server/core';
 import { hash, verify } from '@node-rs/argon2';
 
 export class AuthService extends BaseService {
@@ -18,7 +18,7 @@ export class AuthService extends BaseService {
 
 	login(username: string, password: string) {
 		return fromPromise(
-			prisma.user.findFirst({
+			db.user.findFirst({
 				select: {
 					id: true,
 					password: true,
@@ -57,7 +57,7 @@ export class AuthService extends BaseService {
 	register(username: string, email: string, password: string, firstName?: string, lastName?: string) {
 		return this.hashPassword(password).andThen((hashedPassword) =>
 			fromPromise(
-				prisma.user.create({
+				db.user.create({
 					data: {
 						username,
 						email,

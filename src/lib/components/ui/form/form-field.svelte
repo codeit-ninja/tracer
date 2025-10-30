@@ -9,7 +9,7 @@
 		field: RemoteFormField<Value>;
 	};
 
-	let { children, field }: Props = $props();
+	let { children, field = $bindable() }: Props = $props();
 	createField(field);
 </script>
 

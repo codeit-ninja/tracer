@@ -1,5 +1,6 @@
 import { form, getRequestEvent } from '$app/server';
 import { loginSchema } from '$lib/schema/auth.schema';
+import { redirect } from '@sveltejs/kit';
 
 export const login = form(loginSchema, async (data) => {
 	const { locals, cookies } = getRequestEvent();
@@ -15,6 +16,7 @@ export const login = form(loginSchema, async (data) => {
 	const session = await locals.services.session().create(user.value.id);
 
 	if (session.isErr()) {
+		console.log(session.error.meta);
 		return {
 			success: false,
 			error: session.error
@@ -28,9 +30,5 @@ export const login = form(loginSchema, async (data) => {
 		path: '/'
 	});
 
-	return {
-		success: true,
-		user: user.value,
-		session: session.value
-	};
+	redirect(303, '/');
 });

@@ -2,6 +2,6 @@
 	let { children } = $props();
 </script>
 
-<div class="grid h-dvh w-dvw bg-background text-white">
+<div class="grid h-dvh w-dvw">
 	{@render children?.()}
 </div>
